@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#185abd"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Wordku</title></head>
+<body>
+<header class="topbar">
+ <button class="iconbtn" id="menuBtn">☰</button><div class="brand"><b class="wlogo">W</b><span><b>Wordku</b><small>Pengolah dokumen</small></span></div>
+ <input id="docName" value="Dokumen tanpa judul" aria-label="Nama dokumen">
+ <span id="saveState">Tersimpan lokal</span><button class="topaction" id="saveBtn">Simpan</button><button class="topaction accent" id="exportBtn">Ekspor</button>
+</header>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">Beranda</button><button class="tab" data-tab="insert">Sisipkan</button><button class="tab" data-tab="layout">Tata Letak</button><button class="tab" data-tab="review">Referensi</button><button class="tab" data-tab="view">Tampilan</button>
+</nav>
+<section class="ribbon">
+ <div class="tools active" id="tools-home">
+  <div class="group"><label>Font<select id="font"><option>Arial</option><option>Times New Roman</option><option>Calibri</option><option>Cambria</option><option>Georgia</option></select></label><label>Ukuran<input id="size" type="number" min="8" max="72" value="12"></label></div>
+  <div class="group"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button><button data-cmd="strikeThrough"><s>S</s></button><input id="color" type="color" value="#222222" title="Warna teks"></div>
+  <div class="group"><button data-cmd="justifyLeft">Kiri</button><button data-cmd="justifyCenter">Tengah</button><button data-cmd="justifyRight">Kanan</button><button data-cmd="justifyFull">Rata kiri-kanan</button></div>
+  <div class="group"><button data-cmd="insertUnorderedList">• Bullet</button><button data-cmd="insertOrderedList">1. Nomor</button><select id="style"><option value="P">Normal</option><option value="H1">Judul 1</option><option value="H2">Judul 2</option><option value="H3">Judul 3</option></select></div>
+ </div>
+ <div class="tools" id="tools-insert">
+  <div class="group"><button id="addTable">▦ Tabel</button><button id="addImage">▧ Gambar</button><input id="imageFile" type="file" accept="image/*" hidden><button id="addLink">Tautan</button></div>
+  <div class="group"><button id="addBreak">Pemisah halaman</button><button id="addSection">Bagian baru</button><button id="addDate">Tanggal</button><button id="addPageNum">Nomor halaman</button><button id="addPageCount">Jml. halaman</button></div>
+  <div class="group"><button id="addFormula">∑ Rumus</button><button id="addSymbol">Ω Simbol</button><button id="importDocx">Buka DOCX</button><button id="exportDocx">Simpan DOCX</button><input id="docxFile" type="file" accept=".docx" hidden></div>
+  <div class="group"><button id="addHeader">Header</button><button id="addFooter">Footer</button></div>
+ </div>
+ <div class="tools" id="tools-layout">
+  <div class="group"><label>Kertas<select id="paper"><option>A4</option><option>Letter</option><option>Legal</option><option>A3</option><option>A5</option></select></label><label>Orientasi<select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label><label>Margin<select id="margin"><option value="normal">Normal</option><option value="narrow">Sempit</option><option value="wide">Lebar</option></select></label></div>
+  <div class="group"><button id="pageBorder">Bingkai halaman</button><button id="columns">Kolom teks</button></div>
+ </div>
+ <div class="tools" id="tools-review">
+  <div class="group"><button id="wordCountBtn">Hitung kata</button><button id="spellBtn">Pemeriksaan ejaan</button></div>
+  <div class="group"><button id="footnoteBtn">Catatan kaki</button><button id="citationBtn">Daftar pustaka</button></div>
+ </div>
+ <div class="tools" id="tools-view">
+  <div class="group"><label>Zoom <input id="zoom" type="range" min="30" max="150" value="90"></label><span id="zoomLabel">90%</span><button id="fitBtn">Sesuaikan lebar</button></div>
+  <div class="group"><button id="laptopMode" class="modebtn">⌨ Mode Laptop</button><button id="focusMode">Mode fokus</button><button id="newDoc">Dokumen baru</button><button id="openDoc">Buka file / DOCX</button><input type="file" id="openFile" accept=".docx,.html,.htm,.txt" hidden></div>
+ </div>
+</section>
+<main id="workarea"><div id="pages" class="pages"><section class="paper"><div class="pagehead" contenteditable="true" data-placeholder="Header"></div><article class="editor" contenteditable="true" spellcheck="true"><h1 style="text-align:center">Dokumen Baru</h1><p>Mulai ketik dokumen Anda di sini...</p></article><div class="pagefoot" contenteditable="true" data-placeholder="Footer"></div></section></div></main>
+<section id="laptopPanel" class="laptop-panel" aria-label="Keyboard laptop virtual">
+ <div class="laptop-head"><b>Keyboard Laptop</b><span>Ketuk tombol untuk mengetik • gunakan touchpad untuk mengarahkan kursor</span><button id="hideKeyboard">Tutup ✕</button></div>
+ <div class="keyboard">
+  <div class="keyrow"><button data-key="Escape">Esc</button><button data-key="F1">F1</button><button data-key="F2">F2</button><button data-key="F3">F3</button><button data-key="F4">F4</button><button data-key="F5">F5</button><button data-key="F6">F6</button><button data-key="F7">F7</button><button data-key="F8">F8</button><button data-key="F9">F9</button><button data-key="F10">F10</button><button data-key="F11">F11</button><button data-key="F12">F12</button></div>
+  <div class="keyrow"><button data-char="`">`</button><button data-char="1">1</button><button data-char="2">2</button><button data-char="3">3</button><button data-char="4">4</button><button data-char="5">5</button><button data-char="6">6</button><button data-char="7">7</button><button data-char="8">8</button><button data-char="9">9</button><button data-char="0">0</button><button data-char="-">-</button><button data-char="=">=</button><button data-key="Backspace" class="wide">⌫</button></div>
+  <div class="keyrow"><button data-key="Tab" class="wide">Tab</button><button data-char="q">Q</button><button data-char="w">W</button><button data-char="e">E</button><button data-char="r">R</button><button data-char="t">T</button><button data-char="y">Y</button><button data-char="u">U</button><button data-char="i">I</button><button data-char="o">O</button><button data-char="p">P</button><button data-char="[">[</button><button data-char="]">]</button><button data-key="Enter" class="wide">Enter</button></div>
+  <div class="keyrow"><button data-key="CapsLock" class="wide">Caps</button><button data-char="a">A</button><button data-char="s">S</button><button data-char="d">D</button><button data-char="f">F</button><button data-char="g">G</button><button data-char="h">H</button><button data-char="j">J</button><button data-char="k">K</button><button data-char="l">L</button><button data-char=";">;</button><button data-char="'">'</button><button data-key="Enter" class="wide">Enter</button></div>
+  <div class="keyrow"><button data-key="Shift" class="wide">Shift</button><button data-char="z">Z</button><button data-char="x">X</button><button data-char="c">C</button><button data-char="v">V</button><button data-char="b">B</button><button data-char="n">N</button><button data-char="m">M</button><button data-char=",">,</button><button data-char=".">.</button><button data-char="/">/</button><button data-key="Shift" class="wide">Shift</button></div>
+  <div class="keyrow"><button data-key="Control" class="wide">Ctrl</button><button data-key="Alt">Alt</button><button data-char=" " class="space">Space</button><button data-key="ArrowLeft">←</button><button data-key="ArrowDown">↓</button><button data-key="ArrowUp">↑</button><button data-key="ArrowRight">→</button><button data-key="Delete">Del</button></div>
+ </div>
+ <div class="touchrow"><div class="touchpad"><div class="pad-label">TOUCHPAD / MOUSE</div><div class="pad-hint">Geser jari di area ini untuk memindahkan kursor dokumen</div></div><div class="mousebuttons"><button id="mouseLeft">Klik kiri</button><button id="mouseRight">Klik kanan</button><button id="wheelUp">▲ Scroll</button><button id="wheelDown">▼ Scroll</button></div></div>
+ <div class="shortcutrow"><button data-shortcut="undo">Ctrl + Z</button><button data-shortcut="redo">Ctrl + Y</button><button data-shortcut="selectAll">Ctrl + A</button><button data-shortcut="copy">Ctrl + C</button><button data-shortcut="paste">Ctrl + V</button><button data-shortcut="bold">Ctrl + B</button><button data-shortcut="italic">Ctrl + I</button><button data-shortcut="underline">Ctrl + U</button><button data-shortcut="save">Ctrl + S</button></div>
+</section>
+<footer class="status"><span id="pagesCount">Halaman 1</span><span id="words">0 kata</span><span id="cursorInfo">Memeriksa koneksi…</span></footer>
+<div id="backdrop"></div><aside id="drawer"><h3>Wordku</h3><button id="drawerNew">＋ Dokumen baru</button><button id="drawerOpen">Buka file / DOCX</button><button id="drawerSave">Simpan di perangkat</button><button id="drawerDocx">Simpan sebagai DOCX</button><button id="drawerExport">Ekspor lainnya…</button><p>Dokumen disimpan otomatis di penyimpanan browser (IndexedDB). Ekspor DOCX untuk membuat file di folder Download. DOCX dibaca &amp; ditulis sepenuhnya offline.</p></aside>
+<div id="exportModal" class="modal"><div class="modalbox"><button class="close" data-close="exportModal">✕</button><h3>Ekspor dokumen</h3><div class="exportlist"><button data-export="docx"><b>Word (.docx)</b><small>Format utama, bisa dibuka di Word/LibreOffice/Google Docs</small></button><button data-export="html"><b>Halaman web (.html)</b><small>Salinan tampilan dokumen</small></button><button data-export="txt"><b>Teks (.txt)</b><small>Hanya teks polos</small></button><button data-export="print"><b>Cetak / simpan PDF</b><small>Gunakan dialog cetak perangkat</small></button></div></div></div>
+<div id="toast"></div>
+<div id="formulaModal" class="modal"><div class="modalbox"><button class="close" data-close="formulaModal">✕</button><h3>Sisipkan rumus</h3><p>Pilih rumus matematika/fisika untuk dimasukkan ke dokumen.</p><div class="formula-grid">
+<button data-formula="x = (−b ± √(b² − 4ac)) / 2a">Persamaan kuadrat</button><button data-formula="a² + b² = c²">Pythagoras</button><button data-formula="v = s / t">Kecepatan</button><button data-formula="F = m × a">Gaya</button><button data-formula="W = F × s">Usaha</button><button data-formula="P = W / t">Daya</button><button data-formula="V = I × R">Hukum Ohm</button><button data-formula="P = V × I">Daya listrik</button><button data-formula="Q = m × c × ΔT">Kalor</button><button data-formula="E = P × t">Energi listrik</button><button data-formula="η = (output / input) × 100%">Efisiensi</button><button data-formula="∫ f(x) dx">Integral</button><button data-formula="Σ xᵢ">Sigma</button><button data-formula="√x">Akar</button><button data-formula="Δx / Δt">Delta</button></div><label>Atau tulis rumus sendiri<input id="customFormula" placeholder="Contoh: V = I × R"></label><button id="insertCustom">Masukkan rumus</button></div></div>
+<div id="symbolModal" class="modal"><div class="modalbox"><button class="close" data-close="symbolModal">✕</button><h3>Simbol</h3><div class="symbols"></div></div></div>
+<script src="zip.js"></script>
+<script src="docx-read.js"></script>
+<script src="docx-write.js"></script>
+<script src="app.js"></script></body></html>
